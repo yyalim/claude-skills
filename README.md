@@ -1,0 +1,29 @@
+# claude-skills
+
+Claude Code skills for daily dev workflow, packaged as the `devflow` plugin.
+
+## Install
+
+```
+/plugin marketplace add yyalim/claude-skills
+/plugin install devflow@yyalim-plugins
+```
+
+## Skills
+
+| Skill | What it does | Needs |
+|---|---|---|
+| `devflow:jira-branch` | Takes a Jira URL or key, reads the ticket title and creates a `<KEY>-<number>/<slug>` branch off the latest default branch. | Atlassian MCP (optional: pass a name to skip the lookup) |
+| `devflow:standup-notes` | Gathers the last working day's work from git, Jira and Slack and formats it as a standup note (Yesterday / Today / Blockers / Workload). Also formats a pasted recap. | Atlassian and Slack MCP for the full pipeline |
+
+`/devflow:standup` is a shortcut command for the standup skill.
+
+## Configuring standup-notes
+
+The skill works without setup, but it gets much better with a personal config: your workspace path, Jira project, Slack channels and the labels you use for each repo.
+
+```bash
+mkdir -p ~/.claude/standup-notes && cp skills/standup-notes/references/config.example.md ~/.claude/standup-notes/config.md
+```
+
+Edit the copy. It lives outside this repo, so team details never get committed here.

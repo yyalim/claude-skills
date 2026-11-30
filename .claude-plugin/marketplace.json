@@ -1,0 +1,11 @@
+{
+  "name": "yyalim-plugins",
+  "owner": { "name": "yyalim" },
+  "plugins": [
+    {
+      "name": "devflow",
+      "source": "./",
+      "description": "Daily dev workflow skills: Jira ticket branches and standup notes"
+    }
+  ]
+}

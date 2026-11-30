@@ -1,0 +1,7 @@
+{
+  "name": "devflow",
+  "description": "Daily dev workflow skills: Jira ticket branches and standup notes",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": { "name": "yyalim" }
+}
