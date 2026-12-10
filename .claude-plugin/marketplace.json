@@ -5,7 +5,7 @@
     {
       "name": "devflow",
       "source": "./",
-      "description": "Daily dev workflow skills: Jira ticket branches and standup notes"
+      "description": "Daily dev workflow skills: Jira ticket branches, draft PRs and standup notes"
     }
   ]
 }
