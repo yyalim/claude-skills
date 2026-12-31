@@ -119,11 +119,11 @@ In chat, in this order:
 ## Saving (only if asked)
 
 - Ask where if the user didn't say. Save the redacted text only, never the raw notes.
-- **Never inside a git repo.** Check the target folder first, or its nearest existing parent:
+- **Never inside a git repo.** Check the target folder first, or its nearest existing parent. Use the full absolute path, because `~` isn't expanded inside quotes:
 
   ```bash
-  git -C "<folder>" rev-parse --is-inside-work-tree
+  LC_ALL=C git -C "<absolute path>" rev-parse --is-inside-work-tree
   ```
 
-  If it prints `true`, don't save there, even if the file would be ignored. Say why and ask for another folder.
+  Save only if it fails with "not a git repository". If it prints `true`, don't save there, even if the file would be ignored: say why and ask for another folder. Any other output or error means the check didn't work, so fix the path and run it again, or ask for another folder.
 - If the user asks you to send or publish the result, say that this skill doesn't do that and leave it to them after their own review.

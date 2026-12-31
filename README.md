@@ -20,12 +20,12 @@ Claude Code skills for daily dev workflow, packaged as the `devflow` plugin.
 
 `/devflow:standup` is a shortcut command for the standup skill.
 
-## Configuring standup-notes
+## Configuring standup-notes and work-wins
 
-The skill works without setup, but it gets much better with a personal config: your workspace path, Jira project, Slack channels and the labels you use for each repo.
+Both skills read the same config file. They work without setup, but get much better with it. It holds your workspace path, Jira project, Slack channels and the labels you use for each repo.
 
 ```bash
 mkdir -p ~/.claude/standup-notes && cp skills/standup-notes/references/config.example.md ~/.claude/standup-notes/config.md
 ```
 
-Edit the copy. It lives outside this repo, so team details never get committed here.
+Edit the copy. It lives outside this repo, so team details never get committed here. `work-wins` also uses the names in it as a list of things to redact, including from pasted notes.
