@@ -1,7 +1,7 @@
 ---
 name: work-wins
 description: >-
-  Track the user's professional growth: turn a period of their work (default: last calendar month) into a clear record of wins and lessons, for their own progress log, 1:1s and performance reviews. Gathers from git, Jira and Slack, or formats pasted notes, then writes each win as Problem / My role / Decision / Result / Learned with confidential details redacted. Use this skill whenever the user asks for "work wins", "my wins last month", "brag doc", "achievements", "track my progress", "how have I grown", "what did I learn last month", "performance review evidence", "self-review", or a "STAR story" from real work, and also when they paste a git log, notes or a chat recap and want wins or lessons from it. For a daily update or standup, use standup-notes instead.
+  ALWAYS load this skill before writing work wins, achievements or lessons from the user's work, even when they paste a short, clean git log that looks easy to summarise. Never answer from memory: without the rules in this skill the reply leaks confidential names and invents results. Turns a period of work (default: last calendar month) into a redacted record of wins and lessons for the user's progress log, 1:1s and performance reviews, gathered from git, Jira and Slack or from pasted notes. Use it for "work wins", "my wins last month", "brag doc", "achievements", "track my progress", "how have I grown", "what did I learn last month", "performance review evidence", "self-review", or a "STAR story" from real work, and when the user pastes a git log, notes or a chat recap and wants wins or lessons from it. For a daily update or standup, use standup-notes instead.
 ---
 
 # Work Wins
@@ -19,8 +19,9 @@ The output is a chat message, not a file, unless the user asks to save it.
 
 These apply in both modes, to every line of the reply: wins, optional formats, questions and comments.
 
-- **Never invent results or numbers.** With no evidence of an outcome, write "to measure" and say what to measure. The same goes for the other fields: a reason or a lesson that isn't in the evidence is a question for the user, not a guess.
-- **Never overstate the role.** A commit proves a contribution, not ownership. Ask before writing "led", "owned", "designed" or "drove".
+- **Never invent results or numbers.** With no evidence of an outcome, write "to measure" and say what to measure. The same goes for the other fields: a reason or a lesson that isn't in the evidence is a question for the user, not a guess. Don't fill in how things worked before, the cause of a bug or how a fix was made: "moved the job to a queue" doesn't say the old job was synchronous.
+- **Never overstate the role.** A commit proves a contribution, not ownership. Ask before writing "led", "owned", "designed" or "drove". A fix commit shows who fixed something, not who found it: write "found", "identified" or "diagnosed" only if the input says so.
+- **Keep security work generic in every field.** Never say what the weakness was, what it exposed or how it was fixed, not even in general words like "missing authentication" or "credentials in logs". This covers the title, all five fields, the questions, "Check before sharing" and the trailing comment. `references/format.md` has the wording to use.
 - **Redact before showing.** Nothing reaches the chat until it has been through Step 4.
 - **Never upload or send the result anywhere**: no message, page, document, gist, ticket or PR.
 
@@ -90,7 +91,7 @@ Do this on the finished draft, as a separate pass, before showing anything. Chec
 | Customer, partner or patient names and data | "a large customer", "a healthcare client" |
 | Internal system, service, project and channel names | "the billing service", "an internal tool" |
 | Ticket keys, PR numbers, commit hashes, branch and repo names, URLs | Nothing |
-| Security details: vulnerabilities, incidents, secrets, how access works | "improved the security of an internal service" |
+| Security details: vulnerabilities, incidents, secrets, how access works | "improved the security of an internal service", and nothing more specific in any field |
 | Unreleased plans, launch dates, deals, reorganisations | Leave out, or "an upcoming feature" |
 | Non-public figures: revenue, costs, prices, customer or user counts, headcount | "a significant share", or leave out |
 
@@ -101,7 +102,7 @@ Do this on the finished draft, as a separate pass, before showing anything. Chec
 
 Then reread the **whole reply** line by line against the table, including the title, the questions and the trailing comment. Don't list what you removed by value: "removed a customer name" is fine, the name is not.
 
-If the input contains a live-looking secret (API key, token, password), say so without repeating any part of it and suggest rotating it.
+If the input contains a live-looking secret (API key, token, password), use this line and add nothing about its type, name or where it's stored: "Your input contains what looks like a live secret. If it's real, rotate it now." That line is the only mention of it in the whole reply: don't list the secret or its rotation under what was left out.
 
 ## Step 5 — Show the result
 

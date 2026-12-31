@@ -76,11 +76,37 @@ The same commit also doesn't say why:
 - Wrong: "**Problem:** Users were frustrated by the lack of an export."
 - Right: "**Problem:** To confirm: who asked for the export, and what did they do without it?"
 
+A bug's symptom isn't its cause, and mentioning a slow part doesn't mean it was fixed.
+
+Raw: `fix: report skips the first page (#44)`
+
+- Wrong: "Fixed an off-by-one bug in a report", or "To confirm: what caused the off-by-one?" The log never says what the cause was.
+- Right: "Fixed a report that skipped its first page", and "To confirm: what was the cause, and how did you fix it?"
+
+## Security work
+
+Raw: `fix: require login on the /v2/export endpoint (#58)`
+
+Use this wording for any security win. Change a field only for something the input says that gives away nothing about the weakness, such as "the same day".
+
+- **Title:** Improved the security of an internal service
+- **Problem:** An internal service needed a security improvement.
+- **My role:** Implemented the improvement.
+- **Decision:** Left out, because it would describe the security issue.
+- **Result:** The improvement is in place. Details left out on purpose.
+- **Learned:** To confirm: is there a lesson you can share without describing the issue?
+
+Under "Check before sharing": "Win 2: this is security work. Check whether you can mention it at all."
+
+- Wrong: "**Problem:** An internal endpoint returned data without authentication."
+- Wrong: "**Decision:** To confirm: did you add a login check or block the endpoint?" A question gives the detail away too.
+
 ## Role wording
 
 | Evidence | Write | Ask before writing |
 |---|---|---|
-| Commits | implemented, fixed, wrote, contributed to | led, owned, designed |
+| Commits | implemented, fixed, wrote, contributed to | led, owned, designed, sole implementer |
+| A fix commit | fixed | found, identified, diagnosed |
 | "we did X" in the notes | worked with the team on X | drove X |
 | Reviewed a PR | reviewed | mentored, set the standard |
 | Assigned ticket | worked on | was responsible for |
