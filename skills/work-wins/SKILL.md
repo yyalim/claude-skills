@@ -62,6 +62,8 @@ Each win has five fields:
 | **Learned** | What the user said they learned | "To confirm:" + a question |
 
 - Shipping is not a result. "Released to production" is a status; the result is what changed because of it.
+- A fix commit isn't proof that the fix worked. Write what was worked on ("fixed a report that skipped its first page"), never the state afterwards ("the report now shows every page"), unless the input says someone saw it work. Otherwise the result is "To measure:".
+- Keep questions open. Ask "what was the cause?" without offering possible answers: a suggested cause, method, reason or lesson is a guess too. With no lesson in the input, **Learned** is exactly "To confirm: what did you learn from this?"
 - A title is a claim too. Unless the result is proven, name the work, not the outcome: "Parallel test runs", not "Faster test pipeline".
 - Use verbs the evidence supports: "implemented", "fixed", "wrote", "contributed to". Upgrade them only after the user confirms.
 - Work the user shared with others is shared: say "with a teammate", without the name.
@@ -102,20 +104,20 @@ Do this on the finished draft, as a separate pass, before showing anything. Chec
 
 Then reread the **whole reply** line by line against the table, including the title, the questions and the trailing comment. Don't list what you removed by value: "removed a customer name" is fine, the name is not.
 
-If the input contains a live-looking secret (API key, token, password), use this line and add nothing about its type, name or where it's stored: "Your input contains what looks like a live secret. If it's real, rotate it now." That line is the only mention of it in the whole reply: don't list the secret or its rotation under what was left out.
+If the input contains a live-looking secret (API key, token, password), always show this line, even if the value looks fake, old or already removed, and add nothing about its type, name or where it's stored: "Your input contains what looks like a live secret. If it's real, rotate it now." Put it on its own line right after the period and sources. It is the only mention in the whole reply: nothing about a secret, key, credential or rotation in the wins, "Check before sharing" or the trailing comment, not even to say it was left out or still needs rotating. A note that a secret is exposed or unrotated is not work the user did: never turn it into a win. Show the line above and say nothing else about it. Only a commit or note saying the user fixed it counts as security work.
 
 ## Step 5 — Show the result
 
 In chat, in this order:
 
-1. Period and sources.
+1. Period and sources. If the input contains a secret value, the live-secret line from Step 4 comes next: check for one every time.
 2. The wins.
 3. **Check before sharing**: lines you weren't sure about, described generically ("Win 2: the percentage may be a non-public figure"). Never quote the original wording here. If there are none, say "Nothing specific flagged."
 4. The review reminder, every time:
 
    > Redaction can miss things. Review the text yourself and follow your employer's policy before you share it.
 
-5. Trailing comment after a `---`: gather gaps, assumptions, what was left out, and the offer of optional formats.
+5. Trailing comment after a `---`: gather gaps, assumptions, what was left out, and the offer of optional formats. If the input had a secret, this comment acts as if that note wasn't there: don't say that a note, issue or concern was left out, and don't name where it was.
 
 ## Saving (only if asked)
 

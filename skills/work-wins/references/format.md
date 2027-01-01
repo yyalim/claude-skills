@@ -80,8 +80,10 @@ A bug's symptom isn't its cause, and mentioning a slow part doesn't mean it was 
 
 Raw: `fix: report skips the first page (#44)`
 
-- Wrong: "Fixed an off-by-one bug in a report", or "To confirm: what caused the off-by-one?" The log never says what the cause was.
+- Wrong: naming a cause the log doesn't give, in a field or as an example inside a question ("was it X, or something else?"). The same goes for lessons ("a lesson here, such as X?").
 - Right: "Fixed a report that skipped its first page", and "To confirm: what was the cause, and how did you fix it?"
+- Wrong: "**Result:** The report now shows every page." The commit says a fix was made, not that it worked.
+- Right: "**Result:** To measure: does the report show every page now, and who was affected before?"
 
 ## Security work
 
