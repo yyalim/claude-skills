@@ -1,7 +1,7 @@
 {
   "name": "devflow",
-  "description": "Daily dev workflow skills: Jira ticket branches, draft PRs and standup notes",
-  "version": "1.0.0",
+  "description": "Dev workflow skills: Jira ticket branches, draft PRs, standup notes and monthly work wins",
+  "version": "1.1.0",
   "license": "MIT",
   "author": { "name": "yyalim" }
 }
